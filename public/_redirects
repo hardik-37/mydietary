@@ -1,0 +1,15 @@
+# Old site URLs -> new pages (works on Netlify and Cloudflare Pages)
+/weight-loss  /services/weight-loss  301
+/weight-loss-medical  /services/weight-loss-medical  301
+/weight-maintenance  /services/weight-maintenance  301
+/supplements-guide  /services/supplements-guide  301
+/pcos-management  /services/pcos-management  301
+/pregnancy-lactation  /services/pregnancy-lactation  301
+/post-pregnancy-weight  /services/post-pregnancy-weight  301
+/menopause-plan  /services/menopause-plan  301
+/kids-diet  /services/kids-diet  301
+/weight-gain  /services/weight-gain  301
+/health-maintenance  /services/health-maintenance  301
+/intermittent-fasting  /services/intermittent-fasting  301
+/gene-test  /services/gene-test  301
+/diet-plan-package  /about  301

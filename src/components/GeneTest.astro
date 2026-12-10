@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import gene from '../content/genetest.json';
+import site from '../content/site.json';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Dr. Anjana, I would like to know more about the gene test.')}`;
+---
+<section id="gene-test" class="gene" aria-labelledby="gene-title">
+  <div class="wrap gene-grid">
+    <div class="helix-col" aria-hidden="true">
+      <svg class="helix" viewBox="0 0 160 720" data-draw>
+        <path class="strand" d="M40 0 C 40 60, 120 60, 120 120 S 40 180, 40 240 S 120 300, 120 360 S 40 420, 40 480 S 120 540, 120 600 S 40 660, 40 720" />
+        <path class="strand strand-b" d="M120 0 C 120 60, 40 60, 40 120 S 120 180, 120 240 S 40 300, 40 360 S 120 420, 120 480 S 40 540, 40 600 S 120 660, 120 720" />
+        {Array.from({ length: 23 }, (_, i) => {
+          const y = 15 + i * 30;
+          const t = (y % 240) / 240;
+          const x = 80 + 40 * Math.cos(t * Math.PI * 2) * -1;
+          const x2 = 160 - x;
+          return <line class="rung" x1={Math.min(x, x2) + 6} x2={Math.max(x, x2) - 6} y1={y} y2={y} />;
+        })}
+      </svg>
+    </div>
+
+    <div class="gene-body">
+      <h2 id="gene-title" class="font-display">A plan written <em>by your genes.</em></h2>
+      <p class="intro">{gene.intro}</p>
+      <p class="why font-hand">{gene.why}</p>
+
+      <dl class="findings">
+        {gene.benefits.map((b) => (
+          <div class="finding">
+            <dt class="font-display">{b.title}</dt>
+            <dd>{b.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="btn" href={wa} target="_blank" rel="noopener" data-magnetic>Ask about the gene test <Icon name="arrow" size={18} /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gene {
+    padding: calc(var(--rule) * 3) 0; position: relative;
+    background:
+      radial-gradient(45% 55% at 94% 8%, var(--glow-leaf), transparent 70%),
+      radial-gradient(50% 60% at 10% 90%, var(--glow-wine), transparent 70%),
+      linear-gradient(180deg, var(--color-desk), var(--color-blush) 40%, var(--color-desk));
+  }
+  .gene-grid { display: grid; grid-template-columns: 2fr 7fr; gap: clamp(24px, 5vw, 80px); }
+  .helix-col { position: relative; }
+  .helix { position: sticky; top: 110px; width: 100%; max-width: 160px; height: auto; margin-inline: auto; display: block; }
+  .strand { fill: none; stroke: var(--color-leaf); stroke-width: 2; stroke-linecap: round; }
+  .strand-b { stroke: var(--color-gold); }
+  .rung { stroke: var(--color-slate); stroke-width: 1.2; stroke-opacity: .55; stroke-linecap: round; }
+
+  h2 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; margin-bottom: var(--rule); }
+  h2 em { font-weight: 400; }
+  .intro { font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: var(--rule); max-width: 60ch; color: var(--color-ink); }
+  .why { margin: var(--rule) 0; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.35; color: var(--color-wine); max-width: 34ch; }
+
+  .findings { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 calc(var(--rule) * 1.25); border-top: 1.5px solid var(--color-gold); }
+  .finding { padding: calc(var(--rule) * .5) 28px calc(var(--rule) * .75) 0; border-bottom: 1px solid var(--rule-line); }
+  .finding:nth-child(odd) { border-right: 1px solid var(--rule-line); }
+  .finding:nth-child(even) { padding-left: 28px; }
+  dt { font-size: 1.45rem; color: var(--color-wine); font-weight: 600; line-height: var(--rule); }
+  dd { margin: 4px 0 0; color: var(--color-slate); max-width: 40ch; }
+
+  @media (max-width: 860px) {
+    .gene-grid { grid-template-columns: 1fr; }
+    .helix-col { display: none; }
+    .findings { grid-template-columns: 1fr; }
+    .finding:nth-child(odd) { border-right: 0; }
+    .finding:nth-child(even) { padding-left: 0; }
+  }
+</style>

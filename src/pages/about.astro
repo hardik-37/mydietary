@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Portrait from '../components/Portrait.astro';
+import photo from '../assets/images/Dr Anjana.png';
+import CtaSheet from '../components/CtaSheet.astro';
+import site from '../content/site.json';
+import about from '../content/about.json';
+
+const story = about.story.length ? about.story : site.bio;
+const storyPending = !about.story.length && import.meta.env.DEV;
+const quals = [
+  { title: 'Ph.D. Nutrition', note: '' },
+  { title: 'M.Sc. Foods and Nutrition', note: 'gold medallist' },
+  { title: 'Certified Nutrigenomics Counsellor', note: 'DNA-based nutrition' },
+  { title: 'Dietetics internship', note: 'PGI Chandigarh' },
+];
+---
+<Base
+  title="About Dr. Anjana Chugh · My Dietary Solutions"
+  description="Dr. Anjana Chugh, Ph.D. Nutrition, M.Sc. gold medallist and certified nutrigenomics counsellor, has helped 1,000+ clients in Pune and online through food as medicine."
+>
+  <PageHeader title="The nutritionist" italic="behind every chart." lede="Natural, practical changes to the food you already eat, planned around your life and, where it helps, around your genes." />
+
+  <section class="story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="photo-col">
+        <div class="photo" data-parallax="-0.06"><Portrait tilt={-2} caption={site.doctor} width={640} src={photo} alt="Dr. Anjana Chugh, smiling, in a red lace top in a garden" focus="50% 25%" /></div>
+      </div>
+      <div class="story-body">
+        <h2 id="story-title" class="font-display">Food first, <em>always.</em></h2>
+        {story.map((p) => <p>{p}</p>)}
+        {storyPending && <p class="pending">Placeholder (preview only): her full story goes in src/content/about.json → story.</p>}
+        <p class="tally font-display" data-tally>
+          <span class="n" data-count={site.yearsExperience}>{site.yearsExperience}</span><span class="plus">+</span> years in clinic,
+          <span class="n" data-count={site.clients}>{site.clients.toLocaleString('en-IN')}</span><span class="plus">+</span> clients guided.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quals" aria-labelledby="quals-title">
+    <div class="wrap">
+      <div class="sheet quals-sheet" data-reveal>
+        <h2 id="quals-title" class="font-display">Trained in nutrition science, <em>proven in clinic.</em></h2>
+        <ul class="record">
+          {quals.map((q) => (
+            <li>
+              <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 9.5 19 20 6" /></svg>
+              <span class="q-text"><span class="q-title font-display">{q.title}</span>
+              {q.note && <span class="q-note font-hand"><svg class="hand-arrow" viewBox="0 0 30 14" aria-hidden="true"><path d="M28 7.5c-7-.8-15-.4-24 .3M9 2.5 3.5 7.8 9.5 12" /></svg>{q.note}</span>}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy" aria-labelledby="phil-title">
+    <div class="wrap">
+      <h2 id="phil-title" class="font-display">What she <em>believes about food.</em></h2>
+      <ol class="beliefs">
+        {about.philosophy.map((b) => (
+          <li class="belief" data-turn>
+            <h3 class="font-display" data-ink-scroll>{b.title}</h3>
+            <div class="a">
+              <p>{b.text}</p>
+              <p class="b-note font-hand"><svg class="hand-arrow" viewBox="0 0 30 14" aria-hidden="true"><path d="M28 7.5c-7-.8-15-.4-24 .3M9 2.5 3.5 7.8 9.5 12" /></svg>{b.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaSheet secondary={{ href: '/services', label: 'See her programmes' }} />
+</Base>
+
+<style>
+  .story { padding: calc(var(--rule) * 2) 0; }
+  .story-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .photo-col { position: relative; height: 100%; }
+  .photo { position: sticky; top: 120px; width: min(440px, 100%); margin-left: auto; }
+  .story-body { padding-top: calc(var(--rule) * 1); }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; margin-bottom: var(--rule); max-width: 20ch; }
+  h2 em { font-weight: 400; }
+  .story-body > p:not(.tally) { max-width: 60ch; font-size: 1.15rem; line-height: var(--rule); color: var(--color-ink); }
+  .story-body > p + p { margin-top: calc(var(--rule) * .5); }
+  .tally { margin-top: var(--rule) !important; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.3; color: var(--color-slate); font-style: italic; max-width: 24ch; }
+  .tally .n { font-style: normal; font-weight: 600; color: var(--color-wine); font-size: 1.6em; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
+  .tally .plus { font-family: var(--font-sans); font-style: normal; font-weight: 600; color: var(--color-wine); font-size: 1.1em; margin-left: 2px; }
+
+  .quals { padding: calc(var(--rule) * 2) 0; }
+  .quals-sheet { padding: calc(var(--rule) * 1.5) clamp(24px, 5vw, 80px); transform: rotate(-.4deg); }
+  .record { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--color-gold); }
+  .record li { display: grid; grid-template-columns: 22px 1fr; align-items: start; column-gap: 18px; padding: calc(var(--rule) * .5) 0; border-bottom: 1px solid var(--rule-line); }
+  .tick { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--color-leaf); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-top: 8px; }
+  .q-title { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 600; color: var(--color-ink); line-height: 1.25; }
+  .q-text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; }
+  .q-note { font-size: 1.05rem; color: var(--color-leaf); display: inline-flex; gap: 6px; align-items: baseline; }
+  .hand-arrow { width: 24px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pending { margin-top: calc(var(--rule) * .5); font-size: .9rem; color: var(--color-wine); border: 1.5px dashed var(--color-wine); padding: 8px 12px; display: inline-block; }
+
+  .philosophy { padding: calc(var(--rule) * 2) 0; }
+  .beliefs { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--color-gold); }
+  .belief { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); padding: var(--rule) 0; border-bottom: 1px solid var(--rule-line); align-items: start; }
+  .belief h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.1; font-weight: 400; font-style: italic; color: var(--color-wine); letter-spacing: -0.015em; }
+  .b-note { font-size: 1.05rem; color: var(--color-leaf); line-height: 1.2; margin-top: 10px; display: flex; gap: 6px; align-items: baseline; }
+  .belief p:not(.b-note) { color: var(--color-slate); max-width: 48ch; font-size: 1.08rem; }
+
+  @media (max-width: 860px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .photo { position: static; width: min(320px, 80%); margin: 0 auto; }
+    .quals-sheet { transform: none; }
+    .belief { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>

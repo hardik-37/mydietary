@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import site from '../content/site.json';
+import samples from '../content/sample-charts.json';
+const concerns = [...samples.charts.map((c) => c.label), 'Something else'];
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <form class="slip sheet perforated" data-slip aria-labelledby="contact-title">
+      <h2 id="contact-title" class="font-display">Book your <em>consultation.</em></h2>
+      <p class="lede">Tick what fits. We’ll open WhatsApp with your message ready to send.</p>
+
+      <fieldset>
+        <legend>I’d like help with</legend>
+        <div class="opts">
+          {concerns.map((c, i) => (
+            <label class="opt"><input type="radio" name="concern" value={c} checked={i === 0} /><span>{c}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>I’d prefer to meet</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mode" value="online" checked /><span>Online</span></label>
+          <label class="opt"><input type="radio" name="mode" value="in the clinic" /><span>In the clinic, Pune</span></label>
+        </div>
+      </fieldset>
+
+      <label class="name">
+        <span>Your name <i>(optional)</i></span>
+        <input type="text" name="name" autocomplete="name" class="font-hand" placeholder="Write your name" />
+      </label>
+
+      <button class="btn btn-send" type="submit" data-magnetic><Icon name="chat" /> Send on WhatsApp <Icon name="arrow" size={18} /></button>
+      <noscript><p class="lede">Or message <a class="link-ink" href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a> on WhatsApp.</p></noscript>
+      <input type="hidden" name="wa" value={site.whatsapp} />
+    </form>
+
+    <div class="reach">
+      <a class="line" href={`tel:${site.phoneLink}`}><Icon name="phone" size={24} /><span><b>Call</b>{site.phone}</span></a>
+      <a class="line" href={`mailto:${site.email}`}><Icon name="mail" size={24} /><span><b>Email</b>{site.email}</span></a>
+      <a class="line" href={site.mapLink} target="_blank" rel="noopener"><Icon name="pin" size={24} /><span><b>Visit</b>{site.address.join(', ')}</span></a>
+      <p class="line"><Icon name="clock" size={24} /><span><b>Timings</b>{site.hours || 'Message on WhatsApp to arrange a time that suits you.'}</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { padding: calc(var(--rule) * 2) 0 calc(var(--rule) * 2); position: relative; isolation: isolate; }
+  .contact::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);
+    background:
+      radial-gradient(40% 55% at 4% 10%, var(--glow-leaf), transparent 70%),
+      radial-gradient(40% 55% at 96% 92%, var(--glow-wine), transparent 70%);
+  }
+  .contact-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .slip { padding: calc(var(--rule) * 1.5) clamp(24px, 4.5vw, 64px) calc(var(--rule) * 1.25); transform: rotate(-.6deg); }
+  h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; }
+  h2 em { font-weight: 400; }
+  .lede { margin: calc(var(--rule) * .5) 0 calc(var(--rule) * .75); color: var(--color-slate); line-height: var(--rule); }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 calc(var(--rule) * .75); }
+  legend { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--color-slate); margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { position: relative; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .opt span {
+    display: inline-block; padding: .6em 1.1em; border-radius: 40px; border: 1.5px solid var(--color-wine);
+    color: var(--color-wine); font-weight: 500; background: var(--color-paper);
+    transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .opt:hover span { background: rgba(140, 29, 64, .08); }
+  .opt input:checked + span { background: var(--color-wine); color: var(--color-paper); }
+  .opt input:focus-visible + span { outline: 2px solid var(--color-wine); outline-offset: 3px; }
+
+  .name { display: grid; gap: 4px; margin-bottom: var(--rule); max-width: 420px; }
+  .name > span { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--color-slate); }
+  .name i { text-transform: none; letter-spacing: 0; font-style: normal; font-weight: 400; }
+  .name input {
+    font-size: 1.5rem; color: var(--color-wine); background: transparent; border: 0; border-bottom: 1.5px dotted var(--color-slate);
+    padding: 4px 2px; outline: none;
+  }
+  .name input::placeholder { color: rgba(44, 62, 80, .55); }
+  .name input:focus { border-bottom: 1.5px solid var(--color-wine); }
+  .btn-send { font-size: 1.12rem; }
+
+  .reach { display: grid; }
+  .line {
+    display: grid; grid-template-columns: 28px 1fr; gap: 18px; align-items: start; padding: calc(var(--rule) * .6) 0;
+    border-bottom: 1px solid var(--rule-line); color: var(--color-ink); text-decoration: none; margin: 0;
+  }
+  .line:first-child { border-top: 1.5px solid var(--color-gold); }
+  .line :global(svg) { color: var(--color-wine); margin-top: 3px; }
+  .line b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--color-wine); font-weight: 600; line-height: 1.2; }
+  a.line span { transition: transform .3s var(--ease-out); }
+  a.line:hover span { transform: translateX(6px); }
+
+  @media (max-width: 860px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .slip { transform: none; }
+  }
+</style>

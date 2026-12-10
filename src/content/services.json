@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "weight-management",
+    "name": "Weight Management",
+    "summary": "Lose weight, keep it off, or lose it safely alongside a medical condition.",
+    "for": "Anyone who wants to lose or manage weight for good",
+    "concerns": [
+      "weight loss",
+      "weight control",
+      "no crash diets"
+    ]
+  },
+  {
+    "slug": "womens-health",
+    "name": "Women’s Packages",
+    "summary": "Nutrition through every stage of a woman’s life: PCOS, pregnancy, after the baby and menopause.",
+    "for": "Women at every stage, from PCOS to menopause",
+    "concerns": [
+      "PCOS",
+      "pregnancy",
+      "menopause"
+    ]
+  },
+  {
+    "slug": "general",
+    "name": "General Packages",
+    "summary": "Plans for the whole family: children, healthy weight gain, staying well and intermittent fasting.",
+    "for": "Children, families and anyone wanting to stay well",
+    "concerns": [
+      "children",
+      "weight gain",
+      "staying well"
+    ]
+  },
+  {
+    "slug": "diet-plan",
+    "name": "Diet Plan",
+    "summary": "A personalised diet chart with follow-ups, for when you know your goal and want a clear plan.",
+    "for": "Anyone who wants a structured plan",
+    "concerns": [
+      "a clear goal",
+      "a structured chart",
+      "follow-ups"
+    ]
+  },
+  {
+    "slug": "gene-test",
+    "name": "Gene Test",
+    "summary": "Nutrigenomics: a simple, non-invasive test that shows how your DNA handles food, so your plan fits your biology.",
+    "for": "Anyone tired of one-size-fits-all diets",
+    "concerns": [
+      "carbs or fats?",
+      "intolerances",
+      "absorption"
+    ]
+  }
+]

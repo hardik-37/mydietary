@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Diet Chart</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Kalam:wght@300;400&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:#F3ECEF;font-family:Mukta,sans-serif;color:#2C3E50;overflow:hidden;position:relative}
+nav{position:absolute;top:28px;left:64px;right:64px;display:flex;justify-content:space-between;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+nav b{font-family:'Bodoni Moda';text-transform:none;letter-spacing:0;font-size:22px;color:#8C1D40}
+nav span{margin-left:36px}
+.sheet{position:absolute;left:150px;top:92px;width:1000px;height:860px;background:#FAF7F8;box-shadow:0 30px 60px rgba(140,29,64,.12),0 2px 0 #efe7eb;
+ background-image:repeating-linear-gradient(180deg,transparent 0 35px,rgba(44,62,80,.12) 35px 36px);background-position:0 230px;transform:rotate(-1.2deg)}
+.sheet:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:radial-gradient(circle at 7px 7px,#F3ECEF 3px,transparent 3.5px) 0 0/22px 14px}
+.lh{padding:44px 70px 24px;border-bottom:2px solid #C5A059;display:flex;justify-content:space-between;align-items:end;background:#FAF7F8}
+.lh h1{font-family:'Bodoni Moda';font-weight:600;font-size:64px;color:#8C1D40;line-height:1}
+.lh small{display:block;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#C5A059;margin-top:10px}
+.lh p{text-align:right;font-size:15px;line-height:1.5}
+.for{padding:26px 70px 0;font-family:'Bodoni Moda';font-size:30px;font-style:italic}
+.chips{padding:14px 70px;display:flex;gap:12px}
+.chips i{font-style:normal;border:1.5px solid #8C1D40;color:#8C1D40;border-radius:40px;padding:6px 20px;font-size:17px}
+.chips i.on{background:#8C1D40;color:#FAF7F8}
+.rows{padding:10px 70px;font-size:18px}
+.r{display:flex;height:36px;align-items:end}
+.r em{width:190px;font-style:normal;text-transform:uppercase;letter-spacing:.12em;font-size:13px;padding-bottom:6px}
+.r q{font-family:Kalam;color:#8C1D40;font-size:24px;quotes:none}
+.r s{text-decoration:none;font-family:Kalam;color:#0B6B10;font-size:16px;margin-left:24px;opacity:.85}
+.tag{position:absolute;right:70px;top:250px;border:1.5px dashed #2C3E50;padding:4px 12px;font-size:13px;letter-spacing:.15em;transform:rotate(4deg)}
+.photo{position:absolute;right:120px;top:130px;width:280px;height:350px;background:linear-gradient(160deg,#B23A5B,#8C1D40);transform:rotate(3deg);box-shadow:0 18px 40px rgba(0,0,0,.18);border:10px solid #fff}
+.photo:after{content:"Dr. Anjana Chugh";position:absolute;bottom:-46px;left:0;font-family:Kalam;font-size:22px;color:#2C3E50}
+.clip{position:absolute;right:300px;top:110px;width:22px;height:80px;border:4px solid #C5A059;border-radius:12px;transform:rotate(3deg)}
+.cred{position:absolute;right:110px;top:560px;width:300px;font-size:16px;line-height:1.7}
+.cred b{font-family:'Bodoni Moda';font-size:26px;color:#8C1D40;display:block}
+.cta{position:absolute;right:90px;bottom:70px;display:flex;flex-direction:column;gap:12px;width:330px}
+.cta a{background:#8C1D40;color:#FAF7F8;padding:20px 26px;font-size:20px;font-weight:600;border-radius:4px;text-decoration:none}
+.cta span{font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+</style></head><body>
+<nav><b>My Dietary Solutions</b><div><span>About</span><span>Services</span><span>Gene test</span><span>Contact</span></div></nav>
+<div class="sheet">
+ <div class="lh"><div><h1>Food as medicine,<br>written for you.</h1><small>Dr. Anjana Chugh · Ph.D. Nutrition</small></div><p>Magarpatta City, Pune<br>&amp; online</p></div>
+ <div class="for">Diet chart for —</div>
+ <div class="chips"><i class="on">PCOS</i><i>Thyroid</i><i>Diabetes</i><i>Weight</i><i>Gene test</i></div>
+ <div class="rows">
+  <div class="r"><em>Early morning</em><q>Warm water, soaked methi seeds</q><s>— steadies insulin</s></div>
+  <div class="r"><em>Breakfast</em><q>Besan chilla, mint chutney</q><s>— protein first</s></div>
+  <div class="r"><em>Mid-morning</em><q>Guava, 5 almonds</q></div>
+  <div class="r"><em>Lunch</em><q>Jowar roti, dal, sabzi, curd</q><s>— low GI grain</s></div>
+  <div class="r"><em>Evening</em><q>Roasted chana, green tea</q></div>
+  <div class="r"><em>Dinner</em><q>Paneer tikka, salad · by 8 pm</q></div>
+ </div>
+ <div class="tag">SAMPLE</div>
+</div>
+<div class="clip"></div><div class="photo"></div>
+<div class="cred"><b>10+ years · 1000+ clients</b>Ph.D. Nutrition · M.Sc. gold medallist · Certified Nutrigenomics Counsellor</div>
+<div class="cta"><span>Get your own chart</span><a>Chat on WhatsApp →</a><span>Online · In clinic</span></div>
+</body></html>

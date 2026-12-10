@@ -1,0 +1,30 @@
+{
+  "name": "My Dietary Solutions",
+  "doctor": "Dr. Anjana Chugh",
+  "title": "Ph.D. Nutrition",
+  "tagline": "Food as medicine, written for you.",
+  "phone": "+91 84080 05462",
+  "phoneLink": "+918408005462",
+  "whatsapp": "918408005462",
+  "email": "anjana.chugh0132@gmail.com",
+  "address": [
+    "A Building, Laburnum Park",
+    "Magarpatta City, Hadapsar",
+    "Pune, Maharashtra, India"
+  ],
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Laburnum+Park+Magarpatta+City+Hadapsar+Pune",
+  "hours": "",
+  "yearsExperience": 10,
+  "clients": 1000,
+  "bio": [
+    "Dr. Anjana is a certified nutritionist and wellness coach focused on sustainable, practical health solutions that fit your lifestyle.",
+    "With over a decade of experience, she focuses on “Food as Medicine,” helping clients manage lifestyle disorders like PCOS, diabetes and thyroid issues through natural dietary changes."
+  ],
+  "education": [
+    "Ph.D. Nutrition",
+    "M.Sc. Foods and Nutrition, gold medallist",
+    "Certified Nutrigenomics Counsellor",
+    "Dietetics internship, PGI Chandigarh"
+  ],
+  "showPrices": false
+}

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import site from '../content/site.json';
+interface Props { title?: string; italic?: string; text?: string; message?: string; secondary?: { href: string; label: string } }
+const {
+  title = 'Ready for a chart', italic = 'of your own?',
+  text = 'Message Dr. Anjana on WhatsApp to book a consultation, online or at the clinic in Magarpatta, Pune.',
+  message = 'Hello Dr. Anjana, I would like to book a consultation.',
+  secondary,
+} = Astro.props;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="sheet cta-sheet perforated" data-reveal>
+      <h2 id="cta-title" class="font-display">{title} <em>{italic}</em></h2>
+      <p>{text}</p>
+      <div class="actions">
+        <a class="btn" href={wa} target="_blank" rel="noopener" data-magnetic><Icon name="chat" /> Chat on WhatsApp <Icon name="arrow" size={18} /></a>
+        {secondary ? <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>
+          : <a class="btn btn--ghost" href={`tel:${site.phoneLink}`}><Icon name="phone" /> {site.phone}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding: calc(var(--rule) * 2) 0; }
+  .cta-sheet { padding: calc(var(--rule) * 1.5) clamp(24px, 5vw, 80px) calc(var(--rule) * 1.5); transform: rotate(.4deg); display: grid; justify-items: start; }
+  h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; max-width: 20ch; }
+  h2 em { font-weight: 400; }
+  p { margin: calc(var(--rule) * .5) 0 var(--rule); max-width: 52ch; line-height: var(--rule); font-size: 1.12rem; color: var(--color-slate); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 860px) { .cta-sheet { transform: none; } }
+</style>

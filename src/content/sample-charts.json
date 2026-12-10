@@ -1,0 +1,45 @@
+{
+  "_note": "ILLUSTRATIVE SAMPLES ONLY, shown on the homepage with a SAMPLE stamp. Dr. Anjana should review and edit every line before launch.",
+  "charts": [
+    { "id": "pcos", "label": "PCOS", "rows": [
+      ["Early morning", "Warm methi-seed water", "fibre, gentle on blood sugar"],
+      ["Breakfast", "Besan chilla with mint chutney", "protein first"],
+      ["Mid-morning", "Guava and five almonds", ""],
+      ["Lunch", "Jowar roti, dal, sabzi, curd", "slow-release grain"],
+      ["Evening", "Roasted chana, green tea", ""],
+      ["Dinner", "Paneer tikka with salad, by 8 pm", "light and early"]
+    ]},
+    { "id": "thyroid", "label": "Thyroid", "rows": [
+      ["Early morning", "Medicine first, then wait before tea", "timing matters"],
+      ["Breakfast", "Vegetable poha with peanuts", ""],
+      ["Mid-morning", "A bowl of papaya", ""],
+      ["Lunch", "Brown rice, rajma, cucumber raita", "iodised salt in cooking"],
+      ["Evening", "Makhana roasted in ghee", ""],
+      ["Dinner", "Moong dal khichdi with vegetables", "easy to digest"]
+    ]},
+    { "id": "diabetes", "label": "Diabetes", "rows": [
+      ["Early morning", "Lukewarm water, a few soaked almonds", ""],
+      ["Breakfast", "Moong dal cheela with curd", "protein steadies sugar"],
+      ["Mid-morning", "Buttermilk with roasted jeera", ""],
+      ["Lunch", "Multigrain roti, palak dal, salad first", "vegetables before grains"],
+      ["Evening", "Sprouts chaat with lemon", ""],
+      ["Dinner", "Grilled fish or tofu, sautéed vegetables", "small and early"]
+    ]},
+    { "id": "weight", "label": "Weight", "rows": [
+      ["Early morning", "Warm water with lemon", ""],
+      ["Breakfast", "Vegetable upma with curd", "fills you up"],
+      ["Mid-morning", "An apple", ""],
+      ["Lunch", "Two phulkas, dal, sabzi, salad", "half the plate vegetables"],
+      ["Evening", "Green tea and a handful of chana", "beats the 5 pm hunger"],
+      ["Dinner", "Clear vegetable soup, paneer bhurji", ""]
+    ]},
+    { "id": "genes", "label": "Gene test", "rows": [
+      ["Early morning", "Chosen after your report", "carb or fat sensitive?"],
+      ["Breakfast", "Built around your protein response", ""],
+      ["Mid-morning", "Fruit, if your sugar response allows", ""],
+      ["Lunch", "Grain and fat ratio from your genes", "your DNA decides"],
+      ["Evening", "Caffeine only if you clear it fast", "caffeine gene"],
+      ["Dinner", "Dairy or none, per lactose result", "lactose gene"]
+    ]}
+  ]
+}

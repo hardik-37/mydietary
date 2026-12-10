@@ -1,0 +1,11 @@
+{
+  "title": "Personalised nutrition based on your genes",
+  "intro": "Stop guessing with your health. Dr. Anjana specialises in nutrigenomics, the science of how your unique DNA interacts with food. This simple, non-invasive test reveals your body’s internal blueprint, moving you beyond one-size-fits-all diets to a plan designed for your biology.",
+  "why": "Your genes shape how you metabolise fats, carbohydrates and vitamins. Without that map, dieting is trial and error.",
+  "benefits": [
+    { "title": "Scientific weight loss", "text": "Learn whether your body is sensitive to carbs or fats, and choose the diet that works for you." },
+    { "title": "Disease prevention", "text": "Understand your genetic predisposition to lifestyle conditions like diabetes, hypertension and high cholesterol." },
+    { "title": "Hidden intolerances", "text": "Discover sensitivities to gluten, lactose or caffeine that may be causing bloating or inflammation." },
+    { "title": "Better energy", "text": "Find out which vitamins and minerals your body struggles to absorb, and supplement accordingly." }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import items from '../content/testimonials.json';
+---
+<section class="notes" aria-labelledby="notes-title" aria-roledescription="carousel" data-carousel>
+  <div class="wrap notes-grid">
+    <div class="notes-head">
+      <h2 id="notes-title" class="font-display">Notes from <em>her clients.</em></h2>
+      <div class="controls">
+        <button type="button" class="ctl" data-prev aria-label="Previous note"><Icon name="prev" size={22} /></button>
+        <p class="count" aria-live="polite"><span data-current>1</span> / {items.length}</p>
+        <button type="button" class="ctl" data-next aria-label="Next note"><Icon name="next" size={22} /></button>
+      </div>
+    </div>
+
+    <div class="stack">
+      {items.map((t, i) => (
+        <figure class="note sheet sheet--plain" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}
+          data-slide hidden={i !== 0} style={`--r:${[-1.6, 1.2, -0.6][i % 3]}deg`}>
+          <span class="pin" aria-hidden="true"></span>
+          <blockquote class="font-display">{t.quote}</blockquote>
+          <figcaption class="font-hand">— {t.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .notes { padding: calc(var(--rule) * 3) 0; overflow: hidden; background: radial-gradient(35% 60% at 8% 50%, var(--glow-leaf), transparent 70%); }
+  .notes-grid { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; }
+  h2 em { font-weight: 400; }
+  .controls { display: flex; align-items: center; gap: 16px; margin-top: var(--rule); }
+  .ctl {
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    border: 1.5px solid var(--color-wine); background: transparent; color: var(--color-wine);
+    transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .ctl:hover { background: var(--color-wine); color: var(--color-paper); }
+  .count { font-variant-numeric: tabular-nums; color: var(--color-slate); font-weight: 500; min-width: 3.5ch; text-align: center; }
+
+  .stack { display: grid; position: relative; }
+  .note { grid-area: 1 / 1; margin: 0; padding: calc(var(--rule) * 1.75) clamp(28px, 5vw, 80px) calc(var(--rule) * 1.25); transform: rotate(var(--r)); }
+  .note[hidden] { display: block; visibility: hidden; }
+  .pin { position: absolute; top: 18px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--color-wine-light), var(--color-wine) 70%); box-shadow: 0 3px 4px rgba(0,0,0,.25); }
+  blockquote { margin: 0; font-size: clamp(1.6rem, 2.9vw, 2.6rem); line-height: 1.25; font-style: italic; color: var(--color-ink); letter-spacing: -0.01em; text-wrap: pretty; }
+  figcaption { margin-top: var(--rule); font-size: 1.5rem; color: var(--color-wine); }
+
+  @media (max-width: 860px) {
+    .notes-grid { grid-template-columns: 1fr; }
+    .controls { margin-top: calc(var(--rule) * .5); }
+    .notes-head { display: contents; }
+    .controls { order: 3; justify-content: center; }
+  }
+</style>

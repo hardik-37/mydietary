@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Icon from '../components/Icon.astro';
+import Monogram from '../components/Monogram.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
+import site from '../content/site.json';
+
+interface Props { title: string; description: string; ogImage?: string }
+const { title, description, ogImage = '/og.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Dr. Anjana, I would like to book a consultation.')}`;
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Programmes' },
+  { href: '/services/gene-test', label: 'Gene test' },
+  { href: '/contact', label: 'Contact' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (here === href || (href === '/services' && here.startsWith('/services/') && here !== '/services/gene-test') ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#8C1D40" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="nav" data-nav>
+      <div class="nav-inner">
+        <a href="/" class="brand font-display" aria-label={`${site.name}, home`}><Monogram size={44} class="brand-mark" /><span>My Dietary <em>Solutions</em></span></a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="btn nav-cta" href={wa} target="_blank" rel="noopener">Book on WhatsApp <Icon name="arrow" size={18} /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <Icon name="menu" size={26} /><span class="sr-only">Open menu</span>
+        </button>
+      </div>
+      <div id="mobile-menu" class="mobile-menu sheet" hidden data-menu>
+        <button class="menu-close" type="button" data-menu-close><Icon name="close" size={26} /><span class="sr-only">Close menu</span></button>
+        <ul>
+          {[{ href: '/', label: 'Home' }, ...links].map((l) => <li><a class="font-display" href={l.href} aria-current={current(l.href)} data-menu-link>{l.label}</a></li>)}
+        </ul>
+        <div class="mobile-contact">
+          <a class="btn" href={wa} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a>
+          <a class="btn btn--ghost" href={`tel:${site.phoneLink}`}><Icon name="phone" /> Call</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <Image src={logo} alt={`${site.name}: ${site.doctor}, A Complete Family Dietary Solutions`} width={340} class="footer-logo" />
+          <p>{site.doctor}, {site.title}<br />Holistic nutrition and lifestyle guidance, in Pune and online.</p>
+        </div>
+        <address>
+          {site.address.map((line) => <span>{line}<br /></span>)}
+          <a class="link-ink" href={`tel:${site.phoneLink}`}>{site.phone}</a><br />
+          <a class="link-ink" href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <ul class="footer-links">
+          {links.map((l) => <li><a class="link-ink" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <p class="wrap legal">© {new Date().getFullYear()} {site.name}. Sample diet charts on this site are illustrations, not medical advice.</p>
+    </footer>
+
+    <div class="mobile-bar" data-mobile-bar data-show>
+      <a class="btn" href={wa} target="_blank" rel="noopener"><Icon name="chat" /> Book on WhatsApp</a>
+      <a class="btn btn--ghost call" href={`tel:${site.phoneLink}`} aria-label="Call Dr. Anjana"><Icon name="phone" /></a>
+    </div>
+
+    <script>
+      import { initSite } from '../scripts/motion';
+      document.addEventListener('astro:page-load', initSite);
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: var(--color-wine); color: var(--color-paper); padding: 10px 16px; }
+  .skip:focus { left: 8px; }
+
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .4s var(--ease-out), box-shadow .4s var(--ease-out), transform .5s var(--ease-out); }
+  .nav[data-scrolled] { background: rgba(250, 247, 248, .92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(197, 160, 89, .45); }
+  .nav[data-hidden] { transform: translateY(-100%); }
+  .nav-inner { display: flex; align-items: center; gap: 32px; padding: 16px var(--gutter); max-width: 1440px; margin-inline: auto; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.55rem; font-weight: 600; color: var(--color-wine); text-decoration: none; letter-spacing: -0.01em; margin-right: auto; white-space: nowrap; }
+  @media (max-width: 720px) { .brand { font-size: 1.3rem; gap: 8px; } .brand :global(.brand-mark) { height: 34px !important; } }
+  .footer-logo { display: block; width: 210px; height: auto; margin: -12px 0 8px -10px; }
+  .brand em, .footer-brand em { font-weight: 400; }
+  .nav-links { display: flex; gap: 30px; list-style: none; padding: 0; }
+  .nav-links a { color: var(--color-slate); text-decoration: none; font-weight: 500; font-size: 1rem; position: relative; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: var(--color-wine); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease-out); }
+  .nav-links a[aria-current="page"] { color: var(--color-wine); }
+  .nav-links a[aria-current="page"]::after, .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-cta { padding: .85em 1.2em; font-size: .98rem; }
+  .menu-btn, .menu-close { display: none; background: none; border: 0; color: var(--color-wine); padding: 6px; cursor: pointer; }
+
+  .mobile-menu { position: fixed; inset: 10px; z-index: 60; padding: 72px 28px 28px; display: flex; flex-direction: column; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu ul { list-style: none; padding: 0; margin: 0; }
+  .mobile-menu li a { display: block; font-size: 2.3rem; line-height: calc(var(--rule) * 2); color: var(--color-wine); text-decoration: none; }
+  .menu-close { display: block; position: absolute; top: 14px; right: 14px; }
+  .mobile-contact { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .footer { background: radial-gradient(45% 90% at 12% 15%, var(--glow-leaf), transparent 70%), radial-gradient(45% 90% at 88% 90%, var(--glow-wine), transparent 70%), var(--color-paper); border-top: 1px solid var(--color-gold); padding: calc(var(--rule) * 2) 0 calc(var(--rule) * 1.5); margin-top: calc(var(--rule) * 2); }
+  .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 48px; font-size: .98rem; }
+  .footer-brand { font-size: 1.8rem; color: var(--color-wine); font-weight: 600; margin-bottom: 8px; }
+  .footer address { font-style: normal; }
+  .footer-links { list-style: none; padding: 0; display: grid; gap: 4px; }
+  .legal { margin-top: calc(var(--rule) * 1.5); padding-top: 16px; border-top: 1px solid var(--rule-line); font-size: .85rem; color: #4A4A4A; }
+
+  .mobile-bar { display: none; }
+
+  @media (max-width: 1000px) {
+    .nav-links, .nav-cta { display: none; }
+    .menu-btn { display: block; }
+    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .mobile-bar {
+      display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+      padding: 8px; background: rgba(250, 247, 248, .94); backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px -10px rgba(44, 62, 80, .35); border-radius: 6px;
+      transform: translateY(140%); transition: transform .5s var(--ease-out);
+    }
+    .mobile-bar[data-show] { transform: none; }
+    .mobile-bar .btn:first-child { flex: 1; justify-content: center; }
+    .mobile-bar .call { padding-inline: 1.1em; }
+    .footer { padding-bottom: 110px; }
+  }
+</style>

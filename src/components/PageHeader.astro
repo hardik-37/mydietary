@@ -1,0 +1,53 @@
+---
+// Letterhead page header shared by inner pages. `title` is the roman clause, `italic` the second clause.
+import Monogram from './Monogram.astro';
+import site from '../content/site.json';
+interface Props { title: string; italic: string; lede?: string; id?: string }
+const { title, italic, lede, id = 'page-title' } = Astro.props;
+---
+<header class="page-head" data-hero>
+  <div class="sheet head-sheet perforated" data-sheet>
+    <div class="letterhead">
+      <Monogram size={56} class="mono" />
+      <div>
+        <h1 id={id} class="font-display" data-split>{title} <em>{italic}</em></h1>
+        <p class="byline">{site.doctor} <span class="nobr"><span aria-hidden="true">·</span> {site.title}</span></p>
+      </div>
+    </div>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-head { padding: 116px var(--gutter) calc(var(--rule) * 1.5); position: relative; }
+  .page-head::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);
+    background:
+      radial-gradient(45% 70% at 0% 55%, var(--glow-leaf), transparent 70%),
+      radial-gradient(45% 60% at 96% 10%, var(--glow-wine), transparent 70%);
+  }
+  .head-sheet { max-width: 1280px; margin-inline: auto; transform: rotate(-.6deg); padding: 0 clamp(24px, 4.5vw, 72px) calc(var(--rule) * 1.25); }
+  .letterhead {
+    display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start;
+    background: var(--color-paper); margin-inline: calc(-1 * clamp(24px, 4.5vw, 72px)); padding: calc(var(--rule) * 1.25) clamp(24px, 4.5vw, 72px) 22px;
+    border-bottom: 2px solid var(--color-gold); box-shadow: 0 5px 0 -3px var(--color-paper), 0 6px 0 -3px var(--color-gold);
+  }
+  .letterhead :global(.mono) { margin-top: 8px; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; font-weight: 600; color: var(--color-wine); text-wrap: balance; }
+  h1 em { font-weight: 400; }
+  .byline { margin-top: 14px; font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-slate); font-weight: 500; }
+  .nobr { white-space: nowrap; }
+  .lede { margin-top: calc(var(--rule) * .75); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: var(--rule); max-width: 58ch; color: var(--color-ink); }
+  @media (max-width: 860px) {
+    .page-head { padding-top: 92px; }
+    .head-sheet { transform: none; }
+    .letterhead { grid-template-columns: 1fr; }
+    .letterhead :global(.mono) { display: none; }
+    h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+    h1 em { display: block; white-space: nowrap; }
+    .nobr { display: block; }
+    .nobr > span[aria-hidden] { display: none; }
+  }
+</style>

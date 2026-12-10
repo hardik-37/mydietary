@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaSheet from '../../components/CtaSheet.astro';
+import Icon from '../../components/Icon.astro';
+import planData from '../../content/plans.json';
+import services from '../../content/services.json';
+import site from '../../content/site.json';
+
+export function getStaticPaths() {
+  return planData.plans.map((plan) => ({ params: { slug: plan.slug }, props: { plan } }));
+}
+const { plan } = Astro.props;
+const group = services.find((g) => g.slug === plan.group)!;
+const siblings = planData.plans.filter((p) => p.group === plan.group && p.slug !== plan.slug);
+const words = plan.title.split(' ');
+const cut = Math.max(1, Math.ceil(words.length / 2));
+const roman = words.slice(0, cut).join(' ');
+const italic = words.slice(cut).join(' ');
+const rest = plan.intro;
+const showPrice = site.showPrices && plan.price;
+const endMark = plan.closing.heading.trim().endsWith('?') ? '?' : '.';
+const closingHeading = plan.closing.heading.replace(/[?.!]$/, '');
+const cw = closingHeading.split(' ');
+const ch = Math.max(1, Math.ceil(cw.length / 2));
+---
+<Base title={`${plan.title} · My Dietary Solutions`} description={`${plan.summary} A personalised programme by Dr. Anjana Chugh, Ph.D. Nutrition, online or in Pune.`}>
+  <PageHeader title={roman} italic={italic || 'programme'} lede={plan.summary}>
+    <p class="crumbs" data-head-extra>
+      <a href="/services">Programmes</a> <span aria-hidden="true">/</span> <a href={`/services#${group.slug}`}>{group.name}</a>
+    </p>
+  </PageHeader>
+
+  {rest.length > 0 && (
+    <section class="more" aria-label="About this programme">
+      <div class="wrap"><div class="more-body">
+        {rest.map((p) => <p>{p}</p>)}
+        {plan.note && <p class="note"><b>Important:</b> {plan.note}</p>}
+      </div></div>
+    </section>
+  )}
+
+  <section class="details" aria-label="Programme details">
+    <div class="wrap">
+      <div class="sheet chart" data-reveal>
+        <div class="col">
+          <h2 class="font-display">Who it’s <em>for</em></h2>
+          <ul class="ticks">
+            {plan.forWho.map((i) => (
+              <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 9.5 19 20 6" /></svg>{i}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="col">
+          <h2 class="font-display">What you <em>get</em></h2>
+          <ul class="ticks">
+            {plan.youGet.map((i) => (
+              <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 9.5 19 20 6" /></svg>{i}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="font-display">How it <em>works</em></h2>
+      <ol class="steps">
+        {plan.howItWorks.map((s) => <li data-turn><span class="step-text">{s}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {showPrice && (
+    <section class="price" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="sheet price-sheet" data-reveal>
+          <h2 id="price-title" class="font-display">Programme <em>fees</em></h2>
+          <table>
+            <thead><tr><th scope="col">Duration</th><th scope="col">In India</th><th scope="col">International</th></tr></thead>
+            <tbody>
+              {plan.price!.rows.map((r) => <tr><th scope="row">{r.duration}</th><td>{r.inr}</td><td>{r.usd}</td></tr>)}
+            </tbody>
+          </table>
+          {plan.price!.note && <p class="price-note">{plan.price!.note}</p>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaSheet
+    title={cw.slice(0, ch).join(' ')}
+    italic={`${cw.slice(ch).join(' ')}${endMark}`}
+    text={plan.closing.text || `Message Dr. Anjana on WhatsApp to start the ${plan.title} programme, online or at the clinic in Pune.`}
+    message={`Hello Dr. Anjana, I would like to know more about the ${plan.title} programme${site.showPrices ? '' : ', including fees and duration'}.`}
+  />
+
+  {siblings.length > 0 && (
+    <nav class="siblings" aria-labelledby="sib-title">
+      <div class="wrap">
+        <h2 id="sib-title" class="font-display">More in <em>{group.name}</em></h2>
+        <ul>
+          {siblings.map((s) => (
+            <li><a href={`/services/${s.slug}`}><span class="font-display">{s.title}</span><Icon name="arrow" size={18} /></a></li>
+          ))}
+        </ul>
+        <a class="all" href="/services"><Icon name="prev" size={18} /> All programmes</a>
+      </div>
+    </nav>
+  )}
+</Base>
+
+<style>
+  .crumbs { margin-top: calc(var(--rule) * .5); font-size: .95rem; color: var(--color-slate); line-height: var(--rule); }
+  .crumbs a { color: var(--color-wine); text-decoration: underline; text-decoration-color: rgba(140, 29, 64, .35); }
+  .crumbs a:hover { text-decoration-color: currentColor; }
+
+  .more { padding: calc(var(--rule) * 1) 0 0; }
+  .more-body { max-width: 68ch; padding-left: clamp(24px, 4.5vw, 72px); }
+  @media (max-width: 860px) { .more-body { padding-left: 0; } }
+  .more-body p { font-size: 1.12rem; line-height: var(--rule); color: var(--color-ink); }
+  .more-body p + p { margin-top: calc(var(--rule) * .5); }
+  .note { padding: calc(var(--rule) * .5) 20px; border: 1.5px solid var(--color-wine); border-radius: 2px; background: rgba(140, 29, 64, .04); }
+  .note b { color: var(--color-wine); }
+
+  .details { padding: calc(var(--rule) * 2) 0 calc(var(--rule) * 1.5); }
+  .chart { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); padding: calc(var(--rule) * 1.5) clamp(24px, 5vw, 80px); transform: rotate(-.35deg); border-top: 2px solid var(--color-gold); }
+  h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); margin-bottom: calc(var(--rule) * .5); }
+  h2 em { font-weight: 400; }
+  .ticks { list-style: none; margin: 0; padding: 0; }
+  .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule-line); font-size: 1.05rem; line-height: 1.45; color: var(--color-ink); }
+  .tick { width: 20px; height: 20px; margin-top: 3px; fill: none; stroke: var(--color-leaf); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .how { padding: calc(var(--rule) * 1.5) 0; }
+  .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; border-top: 1.5px solid var(--color-gold); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; padding: calc(var(--rule) * .5) 0; border-bottom: 1px solid var(--rule-line); }
+  .steps li::before { content: counter(step); font-family: var(--font-display); font-style: italic; font-size: 1.9rem; color: var(--color-wine); line-height: 1; }
+  .step-text { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--color-ink); line-height: 1.45; }
+
+  .price { padding: calc(var(--rule) * 1) 0; }
+  .price-sheet { padding: calc(var(--rule) * 1.25) clamp(24px, 5vw, 80px); transform: rotate(.35deg); max-width: 760px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule-line); font-size: 1.08rem; }
+  thead th { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--color-slate); font-weight: 600; border-bottom: 1.5px solid var(--color-gold); }
+  tbody th { font-weight: 600; color: var(--color-ink); }
+  td { color: var(--color-wine); font-weight: 600; }
+  .price-note { margin-top: calc(var(--rule) * .5); font-size: .92rem; color: var(--color-slate); }
+
+  .siblings { padding: calc(var(--rule) * 1) 0 calc(var(--rule) * 1.5); }
+  .siblings ul { list-style: none; margin: 0 0 var(--rule); padding: 0; border-top: 1.5px solid var(--color-gold); }
+  .siblings li a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: calc(var(--rule) * .45) 0; border-bottom: 1px solid var(--rule-line); color: var(--color-ink); text-decoration: none; font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 600; }
+  .siblings li a :global(svg) { color: var(--color-wine); transition: transform .3s var(--ease-out); flex: none; }
+  .siblings li a:hover { color: var(--color-wine); }
+  .siblings li a:hover :global(svg) { transform: translateX(5px); }
+  .all { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--color-wine); text-decoration: none; }
+  .all:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .chart { grid-template-columns: 1fr; transform: none; }
+    .price-sheet { transform: none; }
+  }
+</style>

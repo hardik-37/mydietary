@@ -1,0 +1,192 @@
+---
+import Monogram from './Monogram.astro';
+import Portrait from './Portrait.astro';
+import photo from '../assets/images/dr-anjana-portrait.png';
+import Icon from './Icon.astro';
+import site from '../content/site.json';
+import samples from '../content/sample-charts.json';
+
+const charts = samples.charts;
+const waFor = (label: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Dr. Anjana, I would like my own diet chart (${label}). Could we book a consultation?`)}`;
+---
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero-grid">
+    <article class="sheet chart-sheet perforated" data-sheet>
+      <header class="letterhead">
+        <Monogram size={64} class="mono" />
+        <div class="lh-text">
+          <h1 id="hero-title" class="font-display" data-split>Food as medicine, <em>written for you.</em></h1>
+          <p class="lh-name">{site.doctor} <span class="nobr"><span aria-hidden="true">·</span> {site.title}</span></p>
+        </div>
+        <p class="lh-place">Magarpatta City, Pune<br />&amp; online</p>
+      </header>
+
+      <div class="chart" data-chart>
+        <p class="for font-display">
+          Diet chart for <span class="for-blank font-hand" data-chart-for>{charts[0].label}</span>
+        </p>
+        <div class="chips" role="tablist" aria-label="Show a sample chart for">
+          {charts.map((c, i) => (
+            <button
+              type="button" role="tab" class="chip"
+              id={`chip-${c.id}`} aria-controls={`chart-${c.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+              data-chip={c.id} data-label={c.label}
+            >{c.label}</button>
+          ))}
+        </div>
+
+        {charts.map((c, i) => (
+          <div class="rows" role="tabpanel" id={`chart-${c.id}`} aria-labelledby={`chip-${c.id}`} hidden={i !== 0} data-panel={c.id}>
+            {c.rows.map(([time, food, why]) => (
+              <div class="row">
+                <span class="time">{time}</span>
+                <span class="food font-hand" data-ink>{food}</span>
+                {why && <span class="why font-hand" data-ink><svg class="hand-arrow" viewBox="0 0 30 14" aria-hidden="true"><path d="M28 7.5c-7-.8-15-.4-24 .3M9 2.5 3.5 7.8 9.5 12" /></svg>{why}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
+
+        <p class="stamp">Sample</p>
+        <p class="small-print">An illustration only. Your own chart is written after your consultation.</p>
+      </div>
+    </article>
+
+    <aside class="margin" aria-label="Dr. Anjana Chugh">
+      <div class="margin-photo" data-parallax="0.08">
+        <Portrait tilt={3} src={photo} alt="Dr. Anjana Chugh, smiling, in a red lace top in a garden" focus="50% 30%" />
+      </div>
+      <p class="cred">
+        <span class="font-display cred-big">Over 10 years, 1,000<span class="plus">+</span> clients.</span>
+        Ph.D. Nutrition, M.Sc. gold medallist and Certified Nutrigenomics Counsellor.
+      </p>
+      <div class="action">
+        <p class="action-label font-hand">Want a chart of your own?</p>
+        <div class="modes" role="radiogroup" aria-label="How would you like to meet?">
+          <label class="mode"><input type="radio" name="hero-mode" value="online" checked data-mode /><span>Online</span></label>
+          <label class="mode"><input type="radio" name="hero-mode" value="in the clinic" data-mode /><span>In clinic, Pune</span></label>
+        </div>
+        <a class="btn btn-main" href={waFor(charts[0].label)} data-wa-number={site.whatsapp} target="_blank" rel="noopener" data-chart-cta data-magnetic>
+          <Icon name="chat" /> Chat on WhatsApp <Icon name="arrow" size={18} />
+        </a>
+        <p class="action-alt">Or call <a class="link-ink" href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 116px var(--gutter) calc(var(--rule) * 2); position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);
+    background:
+      radial-gradient(40% 60% at 0% 70%, var(--glow-leaf), transparent 70%),
+      radial-gradient(45% 55% at 96% 90%, var(--glow-wine), transparent 70%);
+  }
+  .hero-grid {
+    max-width: 1440px; margin-inline: auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 380px); gap: clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+
+  .chart-sheet { transform: rotate(-0.8deg); transform-origin: 30% 0; padding: 0 clamp(24px, 4vw, 64px) calc(var(--rule) * 1.5); }
+
+  .letterhead {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: end;
+    background: var(--color-paper); margin-inline: calc(-1 * clamp(24px, 4vw, 64px)); padding: calc(var(--rule) * 1.25) clamp(24px, 4vw, 64px) 22px;
+    border-bottom: 2px solid var(--color-gold); box-shadow: 0 5px 0 -3px var(--color-paper), 0 6px 0 -3px var(--color-gold);
+  }
+  .letterhead :global(.mono) { align-self: start; margin-top: 10px; }
+  h1 {
+    font-size: clamp(2.6rem, 4.7vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; font-weight: 600;
+    color: var(--color-wine); text-wrap: balance;
+  }
+  h1 em { font-weight: 400; }
+  .lh-name { margin-top: 14px; font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-slate); font-weight: 500; }
+  .lh-place { text-align: right; font-size: .95rem; line-height: 1.5; color: var(--color-slate); }
+
+  .chart { position: relative; padding-top: calc(var(--rule) * .75); }
+  .for { font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-style: italic; line-height: var(--rule); color: var(--color-slate); }
+  .for-blank {
+    font-style: normal; color: var(--color-wine); display: inline-block; min-width: 7ch;
+    border-bottom: 1.5px dotted var(--color-slate); padding: 0 10px; margin-left: 6px; font-size: 1.15em;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 0 calc(var(--rule) * .5); }
+  .chip {
+    font: 500 1rem/1 var(--font-sans); color: var(--color-wine); background: var(--color-paper);
+    border: 1.5px solid var(--color-wine); border-radius: 40px; padding: .62em 1.15em; cursor: pointer;
+    transition: background-color .25s var(--ease-out), color .25s var(--ease-out), transform .25s var(--ease-out);
+  }
+  .chip:hover { background: rgba(140, 29, 64, .08); }
+  .chip[aria-selected="true"] { background: var(--color-wine); color: var(--color-paper); }
+  .chip:active { transform: scale(.96); }
+
+  .rows { display: grid; }
+  .row {
+    display: grid; grid-template-columns: 10rem minmax(0, max-content) minmax(9rem, 1fr); align-items: end; column-gap: 20px;
+    min-height: var(--rule);
+  }
+  .time { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--color-slate); padding-bottom: 5px; }
+  .food { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.25; color: var(--color-wine); padding-bottom: 2px; }
+  .why { font-size: 1.05rem; line-height: 1.2; color: var(--color-leaf); padding-bottom: 4px; display: inline-flex; gap: 6px; align-items: baseline; min-width: 0; }
+  .hand-arrow { width: 24px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transform: translateY(1px); }
+  .nobr { white-space: nowrap; }
+  .plus { font-family: var(--font-sans); font-weight: 600; font-size: .95em; }
+  .modes { display: flex; gap: 8px; }
+  .mode { position: relative; cursor: pointer; }
+  .mode input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .mode span { display: inline-block; padding: .45em .95em; border-radius: 40px; border: 1.5px solid var(--color-wine); color: var(--color-wine); font-size: .95rem; font-weight: 500; transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+  .mode:hover span { background: rgba(140, 29, 64, .08); }
+  .mode input:checked + span { background: var(--color-wine); color: var(--color-paper); }
+  .mode input:focus-visible + span { outline: 2px solid var(--color-wine); outline-offset: 3px; }
+
+  .stamp {
+    position: absolute; right: 4%; top: calc(var(--rule) * 1.2);
+    font: 700 .95rem/1 var(--font-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--color-slate);
+    border: 2px solid currentColor; padding: 8px 10px 8px 14px; transform: rotate(7deg); opacity: .7;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40'><filter id='f'><feTurbulence baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  }
+  .small-print { margin-top: calc(var(--rule) * .5); font-size: .85rem; line-height: var(--rule); color: #4A4A4A; }
+
+  .margin { display: flex; flex-direction: column; gap: calc(var(--rule) * .75); padding-top: 18px; }
+  .margin-photo { width: 74%; margin-left: 12%; }
+  .cred { font-size: 1rem; line-height: 1.55; color: var(--color-slate); }
+  .cred-big { display: block; font-size: 1.5rem; line-height: 1.15; color: var(--color-wine); font-weight: 500; margin-bottom: 6px; white-space: nowrap; }
+  .action { display: grid; gap: 10px; justify-items: start; }
+  .action-label { font-size: 1.35rem; color: var(--color-wine); }
+  .btn-main { font-size: 1.12rem; padding: 1.1em 1.4em; }
+  .action-alt { font-size: .92rem; color: var(--color-slate); }
+
+  @media (max-width: 1100px) {
+    .row { grid-template-columns: 8.5rem 1fr; }
+    .why { grid-column: 2; white-space: normal; }
+  }
+  @media (max-width: 860px) {
+    .hero { padding-top: 92px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .chart-sheet { transform: rotate(-0.4deg); }
+    .letterhead { grid-template-columns: 1fr; gap: 10px; padding-right: 130px; }
+    .letterhead :global(.mono) { display: none; }
+    .nobr { display: block; }
+    .nobr > span[aria-hidden] { display: none; }
+    .lh-place { text-align: left; }
+    .margin { display: contents; }
+    .margin-photo { position: absolute; top: 74px; right: calc(var(--gutter) - 4px); width: 128px; margin: 0; z-index: 3; }
+    .margin-photo :global(figcaption) { font-size: .9rem; padding: 4px 2px 8px; }
+    .margin-photo :global(.placeholder span) { display: none; }
+    .margin-photo :global(.placeholder svg) { width: 48px; height: 48px; }
+    .cred { order: 3; padding-top: calc(var(--rule) * .75); }
+    .action { order: 4; }
+  }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; padding-top: 8px; }
+    .time { padding-bottom: 0; }
+    .why { grid-column: 1; }
+    .stamp { top: calc(var(--rule) * .1); right: -8px; font-size: .8rem; padding: 6px 8px 6px 11px; }
+    h1 { font-size: clamp(2.3rem, 10vw, 3rem); }
+  }
+</style>

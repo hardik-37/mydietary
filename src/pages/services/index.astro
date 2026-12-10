@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Process from '../../components/Process.astro';
+import CtaSheet from '../../components/CtaSheet.astro';
+import Icon from '../../components/Icon.astro';
+import services from '../../content/services.json';
+import planData from '../../content/plans.json';
+import site from '../../content/site.json';
+
+const plans = planData.plans;
+const split = (name: string) => {
+  const w = name.split(' ');
+  return w.length > 1 ? [w.slice(0, -1).join(' '), w[w.length - 1]] : ['', name];
+};
+const dietPlanWa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Dr. Anjana, I would like to know more about a personalised diet plan.')}`;
+const fromPrice = (p: (typeof plans)[number]) => p.price?.rows[0];
+---
+<Base
+  title="Programmes · Weight, PCOS, pregnancy, kids, gene test & more · My Dietary Solutions"
+  description="Thirteen personalised nutrition plans by Dr. Anjana Chugh: weight loss and maintenance, PCOS, pregnancy, post-pregnancy, menopause, kids, weight gain, intermittent fasting and nutrigenomics gene testing. Pune and online."
+>
+  <PageHeader title="Programmes" italic="built around you." lede="Every plan starts with understanding your body, routine and food, and ends with a chart you can actually live with. Find your starting point below; the chart itself is always personal.">
+    <div class="head-extra" data-head-extra>
+      <nav class="jump" aria-label="Programme groups">
+        {services.map((s) => <a href={`#${s.slug}`}>{s.name}</a>)}
+      </nav>
+      <p class="facts">All programmes run online or in the clinic in Pune. Ask about fees and duration on WhatsApp or call <a class="link-ink" href={`tel:${site.phoneLink}`}>{site.phone}</a>.</p>
+    </div>
+  </PageHeader>
+
+  {services.map((g, gi) => {
+    const items = plans.filter((p) => p.group === g.slug);
+    const [roman, italic] = split(g.name);
+    return (
+      <section id={g.slug} class="group" aria-labelledby={`${g.slug}-title`}>
+        <div class="wrap">
+          <div class={`sheet register ${gi % 2 ? 'tilt-r' : ''}`} data-reveal>
+            <header class="group-head">
+              <h2 id={`${g.slug}-title`} class="font-display">{roman} <em>{italic}</em></h2>
+              <p class="group-sum">{g.summary}</p>
+            </header>
+
+            {items.length ? (
+              <ul class="plans">
+                {items.map((p) => (
+                  <li>
+                    <a class="plan" href={`/services/${p.slug}`}>
+                      <span class="plan-title font-display">{p.title}</span>
+                      <span class="plan-sum">{p.summary}</span>
+                      <span class="plan-meta">
+                        {site.showPrices && fromPrice(p) && <span class="from">from {fromPrice(p)!.inr}</span>}
+                        <span class="read">Read the plan <Icon name="arrow" size={16} /></span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="plans single">
+                <a class="read" href={dietPlanWa} target="_blank" rel="noopener"><Icon name="chat" size={18} /> Ask about a diet plan <Icon name="arrow" size={16} /></a>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <Process />
+  <CtaSheet title="Not sure which" italic="to choose?" text="Tell Dr. Anjana what you’re dealing with and she’ll suggest where to start. A quick WhatsApp message is enough." message="Hello Dr. Anjana, I’m not sure which programme suits me. Could you help me choose?" />
+</Base>
+
+<style>
+  .head-extra { margin-top: var(--rule); }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; }
+  .jump a {
+    font-weight: 500; color: var(--color-wine); text-decoration: none; border: 1.5px solid var(--color-wine); border-radius: 40px; padding: .55em 1.1em;
+    transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .jump a:hover { background: var(--color-wine); color: var(--color-paper); }
+  .facts { margin-top: calc(var(--rule) * .5); font-size: .98rem; line-height: var(--rule); color: var(--color-slate); }
+
+  .group { padding: calc(var(--rule) * 1) 0; scroll-margin-top: 80px; }
+  .group:first-of-type { padding-top: calc(var(--rule) * 1.5); }
+  .register { padding: calc(var(--rule) * 1.25) clamp(24px, 5vw, 80px) calc(var(--rule) * .75); transform: rotate(-.35deg); border-top: 2px solid var(--color-gold); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 80px); }
+  .tilt-r { transform: rotate(.35deg); }
+  .group-head { align-self: start; position: sticky; top: 110px; }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); text-wrap: balance; }
+  h2 em { font-weight: 400; display: block; }
+  .group-sum { margin-top: calc(var(--rule) * .5); font-size: 1.05rem; line-height: 1.55; color: var(--color-slate); max-width: 30ch; }
+
+  .plans { list-style: none; margin: 0; padding: 0; }
+  .plans li + li { border-top: 1px solid var(--rule-line); }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 4px; padding: calc(var(--rule) * .55) 0; text-decoration: none; color: inherit; }
+  .plan-title { font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 600; color: var(--color-ink); line-height: 1.2; transition: color .25s var(--ease-out); }
+  .plan-sum { grid-column: 1; font-size: 1.02rem; color: var(--color-slate); line-height: 1.5; max-width: 52ch; }
+  .plan-meta { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; justify-items: end; gap: 4px; }
+  .from { font-size: .95rem; color: var(--color-slate); font-variant-numeric: tabular-nums; }
+  .read { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--color-wine); white-space: nowrap; text-decoration: none; }
+  .read :global(svg:last-child) { transition: transform .3s var(--ease-out); }
+  .plan:hover .plan-title { color: var(--color-wine); }
+  .plan:hover .read :global(svg:last-child), a.read:hover :global(svg:last-child) { transform: translateX(4px); }
+  .plan:focus-visible { outline-offset: 4px; }
+  .single { padding: calc(var(--rule) * .5) 0; display: grid; gap: calc(var(--rule) * .5); justify-items: start; }
+
+  @media (max-width: 860px) {
+    .register, .tilt-r { grid-template-columns: 1fr; transform: none; gap: calc(var(--rule) * .5); }
+    .group-head { position: static; }
+    .plan { grid-template-columns: 1fr; }
+    .plan-meta { grid-column: 1; grid-row: auto; justify-items: start; margin-top: 4px; }
+  }
+</style>

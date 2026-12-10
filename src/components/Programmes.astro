@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import services from '../content/services.json';
+import site from '../content/site.json';
+import planData from '../content/plans.json';
+const plansIn = (group: string) => planData.plans.filter((p) => p.group === group);
+const wa = (name: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Dr. Anjana, I would like to know more about the ${name} programme.`)}`;
+---
+<section id="services" class="programmes" aria-labelledby="prog-title">
+  <div class="wrap">
+    <h2 id="prog-title" class="font-display">Choose the programme <em>that fits your life.</em></h2>
+
+    <div class="file" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Programmes">
+        {services.map((s, i) => (
+          <button type="button" role="tab" class="tab font-display" id={`tab-${s.slug}`} aria-controls={`prog-${s.slug}`}
+            aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab>{s.name}</button>
+        ))}
+      </div>
+
+      <div class="sheet pages">
+        {services.map((s, i) => {
+          const items = plansIn(s.slug);
+          return (
+            <div class:list={['page', { 'has-plans': items.length }]} role="tabpanel" id={`prog-${s.slug}`} aria-labelledby={`tab-${s.slug}`} hidden={i !== 0} tabindex="0" data-tabpanel>
+              <div class="intro">
+                <p class="summary font-display">{s.summary}</p>
+                <p class="for font-hand">For: {s.for}</p>
+                <a class="btn btn--ghost" href={wa(s.name)} target="_blank" rel="noopener">Ask about {s.name} <Icon name="arrow" size={18} /></a>
+              </div>
+              {items.length > 0 && (
+                <ul class="plans" aria-label={`${s.name} plans`}>
+                  {items.map((p) => (
+                    <li>
+                      <a class="plan" href={`/services/${p.slug}`}>
+                        <span class="plan-title font-display">{p.title}</span>
+                        <span class="plan-sum">{p.summary}</span>
+                        <span class="read">Read the plan <Icon name="arrow" size={16} /></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .programmes { padding: calc(var(--rule) * 2) 0 calc(var(--rule) * 3); }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); max-width: 20ch; text-wrap: balance; margin-bottom: calc(var(--rule) * 1.5); }
+  h2 em { font-weight: 400; }
+
+  /* paper index tabs cut into the top edge of the sheet */
+  .file { position: relative; }
+  .tabs { display: flex; flex-wrap: wrap; align-items: flex-end; padding-left: clamp(12px, 3vw, 40px); position: relative; z-index: 1; gap: 0 2px; }
+  .tab {
+    position: relative; font-size: 1.15rem; line-height: 1.2; padding: 14px 22px 12px; cursor: pointer;
+    border: 0; background: var(--color-blush-deep); color: var(--color-slate);
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+    margin: 6px -6px 0 0; padding-inline: 28px;
+    transition: background-color .3s var(--ease-out), color .3s var(--ease-out), transform .3s var(--ease-out);
+  }
+  .tab:hover { color: var(--color-wine); transform: translateY(-3px); }
+  .tab[aria-selected="true"] { background: var(--color-paper); color: var(--color-wine); font-weight: 600; z-index: 2; margin-top: 0; padding-bottom: 16px; transform: none; }
+  .tab:focus-visible { outline-offset: -4px; }
+
+  .pages { position: relative; min-height: calc(var(--rule) * 8); padding: calc(var(--rule) * 1.5) clamp(24px, 5vw, 80px) calc(var(--rule) * 1.25); }
+  .summary { font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1.22; max-width: 26ch; color: var(--color-ink); font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+  .for { margin: calc(var(--rule) * .75) 0 var(--rule); font-size: 1.4rem; color: var(--color-wine); line-height: var(--rule); }
+  .page:focus-visible { outline-offset: 8px; }
+
+  /* each tab opens on its group's plans: no extra click to see them */
+  .page.has-plans { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--rule) * .5) clamp(32px, 5vw, 80px); align-items: start; }
+  .page[hidden] { display: none; }
+  .has-plans .summary { font-size: clamp(1.5rem, 2.2vw, 2.05rem); }
+  .plans { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-gold); }
+  .plans li + li { border-top: 1px solid var(--rule-line); }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 2px; padding: calc(var(--rule) * .5) 0; text-decoration: none; color: inherit; }
+  .plan-title { font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 600; color: var(--color-ink); line-height: 1.2; transition: color .25s var(--ease-out); }
+  .plan-sum { grid-column: 1; font-size: 1rem; color: var(--color-slate); line-height: 1.5; max-width: 52ch; }
+  .read { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .98rem; color: var(--color-wine); white-space: nowrap; }
+  .read :global(svg) { transition: transform .3s var(--ease-out); }
+  .plan:hover .plan-title { color: var(--color-wine); }
+  .plan:hover .read :global(svg) { transform: translateX(4px); }
+  .plan:focus-visible { outline-offset: 4px; }
+  @media (max-width: 860px) {
+    .page.has-plans { grid-template-columns: 1fr; gap: 0; }
+    .has-plans .intro { margin-bottom: calc(var(--rule) * .5); }
+  }
+  @media (max-width: 560px) {
+    .plan { grid-template-columns: 1fr; }
+    .read { grid-column: 1; grid-row: auto; margin-top: 4px; }
+  }
+  @media (max-width: 760px) {
+    .tabs { padding-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; }
+    .tab { font-size: 1rem; padding: 11px 18px 9px; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); }
+    .tab[aria-selected="true"] { padding-bottom: 12px; }
+  }
+</style>

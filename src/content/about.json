@@ -1,0 +1,9 @@
+{
+  "_note": "Philosophy lines are drawn from the current site's wording (Food as Medicine, sustainable and practical, nutrigenomics). Replace or extend with Dr. Anjana's own words. Add her full story to the 'story' list when available.",
+  "story": [],
+  "philosophy": [
+    { "title": "Food as medicine", "note": "the kitchen comes first", "text": "Lifestyle conditions like PCOS, diabetes and thyroid imbalance respond to what you eat every day. Natural dietary change is the first and most lasting treatment." },
+    { "title": "It has to fit your life", "note": "no crash diets", "text": "A plan only works if you can follow it on a busy Tuesday. Every chart is built around your routine, your family’s food and what you enjoy." },
+    { "title": "Your biology, not an average", "note": "nutrigenomics", "text": "No two bodies handle carbs, fats or vitamins the same way. Where it helps, a gene test replaces guesswork with your own blueprint." }
+  ]
+}

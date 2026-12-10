@@ -1,0 +1,37 @@
+---
+import steps from '../content/process.json';
+---
+<section class="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 id="process-title" class="font-display">Every chart starts <em>with a conversation.</em></h2>
+    <ol class="dialogue sheet">
+      {steps.map((s) => (
+        <li class="turn" data-turn>
+          <p class="q font-hand" data-ink-scroll>“{s.question}”</p>
+          <div class="a">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process { padding: calc(var(--rule) * 2) 0 calc(var(--rule) * 3); }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 600; color: var(--color-wine); max-width: 18ch; text-wrap: balance; margin-bottom: calc(var(--rule) * 1.5); }
+  h2 em { font-weight: 400; }
+  .dialogue { list-style: none; margin: 0; padding: calc(var(--rule) * .5) clamp(24px, 4.5vw, 72px); border-top: 2px solid var(--color-gold); transform: rotate(-.3deg); }
+  .turn:last-child { border-bottom: 0; }
+  .turn {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px);
+    padding: calc(var(--rule) * .75) 0; border-bottom: 1px solid var(--rule-line); align-items: center;
+  }
+  .q { font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.15; color: var(--color-wine); }
+  .a h3 { font-size: 1.2rem; font-weight: 600; color: var(--color-ink); line-height: 1.3; }
+  .a p { margin-top: 6px; color: var(--color-slate); max-width: 46ch; }
+  @media (max-width: 760px) {
+    .turn { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>
